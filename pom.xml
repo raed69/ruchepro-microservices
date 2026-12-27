@@ -25,6 +25,8 @@
         <module>gateway-service</module>
         <module>auth-service</module>
         <module>rucher-service</module>
+        <module>visite-service</module>
+        <module>notification-service</module>
     </modules>
 
     <properties>
