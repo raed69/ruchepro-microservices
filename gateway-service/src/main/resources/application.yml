@@ -1,0 +1,5 @@
+# Le strict minimum : le nom permet au config-service de renvoyer gateway-service.yml,
+# qui contient tout le reste (port compris).
+spring:
+  application.name: gateway-service
+  config.import: "configserver:http://localhost:9999"

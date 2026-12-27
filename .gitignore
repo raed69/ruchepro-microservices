@@ -1,0 +1,7 @@
+target/
+logs/
+# Secrets locaux : le dépôt est public, ce fichier ne doit jamais être publié
+.env
+.idea/
+*.iml
+.vscode/

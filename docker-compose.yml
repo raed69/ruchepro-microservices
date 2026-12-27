@@ -1,0 +1,46 @@
+# Infrastructure uniquement : les services Spring se lancent avec Maven ou l'IDE.
+# Les ports sont limités à 127.0.0.1 car les mots de passe sont ceux du développement.
+name: ruchepro
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # Connexion TCP : pendant l'initialisation, MySQL ne répond que par socket,
+      # donc on ne déclare pas le conteneur prêt trop tôt.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    # Nom d'hôte fixe : RabbitMQ range ses données dans un dossier qui porte ce nom.
+    # Sans lui, les messages en attente seraient perdus si le conteneur est recréé.
+    hostname: ruchepro-rabbitmq
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  # Faux serveur SMTP : il capture les emails et les affiche sur http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  mysql-data:
+  rabbitmq-data:

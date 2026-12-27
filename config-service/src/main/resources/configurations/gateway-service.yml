@@ -1,0 +1,8 @@
+server.port: 8888
+
+# Routage dynamique : une route est créée pour chaque service présent dans Eureka.
+# /visite-service/api/visites -> /api/visites sur une instance de visite-service.
+spring.cloud.gateway.server.webflux.discovery.locator:
+  enabled: true
+  # Eureka stocke les noms en majuscules ; on veut des URL en minuscules.
+  lower-case-service-id: true

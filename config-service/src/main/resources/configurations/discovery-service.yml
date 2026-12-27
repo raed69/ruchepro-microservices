@@ -1,0 +1,10 @@
+server.port: 8761
+
+eureka:
+  client:
+    # Ce service EST l'annuaire : il ne s'enregistre pas chez lui-même.
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Rafraîchit plus souvent la liste envoyée aux clients (30 s par défaut).
+    response-cache-update-interval-ms: 5000

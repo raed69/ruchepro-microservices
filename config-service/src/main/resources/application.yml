@@ -1,0 +1,7 @@
+server.port: 9999
+
+spring:
+  application.name: config-service
+  # Profil « native » : les configurations sont lues dans des fichiers locaux, sans dépôt Git séparé.
+  profiles.active: native
+  cloud.config.server.native.search-locations: classpath:/configurations
