@@ -19,3 +19,11 @@ app:
 
 management:
   endpoints.web.exposure.include: health
+
+# Réglages JPA communs aux services qui ont une base.
+spring:
+  jpa:
+    # Le schéma appartient à Flyway : Hibernate vérifie seulement qu'il correspond aux entités.
+    hibernate.ddl-auto: validate
+    # Les accès à la base se terminent dans la couche service, pas pendant l'écriture du JSON.
+    open-in-view: false

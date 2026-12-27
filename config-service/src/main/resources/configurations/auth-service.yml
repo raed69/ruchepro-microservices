@@ -1,0 +1,16 @@
+server.port: 8081
+
+spring:
+  datasource:
+    # Une base par service ; elle est créée au premier démarrage.
+    url: jdbc:mysql://localhost:3306/bd-auth?createDatabaseIfNotExist=true
+    username: root
+    password: ${MYSQL_ROOT_PASSWORD:root}
+
+app:
+  jwt:
+    duree: 1h
+  # Compte ADMIN créé au démarrage. Valeurs par défaut réservées au DÉVELOPPEMENT.
+  admin:
+    email: ${ADMIN_EMAIL:admin@ruchepro.tn}
+    mot-de-passe: ${ADMIN_PASSWORD:Admin-dev-2026}

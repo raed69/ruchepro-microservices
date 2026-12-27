@@ -23,11 +23,13 @@
         <module>config-service</module>
         <module>discovery-service</module>
         <module>gateway-service</module>
+        <module>auth-service</module>
     </modules>
 
     <properties>
         <java.version>21</java.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
+        <springdoc.version>3.3.0</springdoc.version>
     </properties>
 
     <!-- Le BOM fixe les versions Spring Cloud compatibles entre elles :
@@ -40,6 +42,12 @@
                 <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- springdoc n'est pas géré par les BOM Spring : sa version est fixée ici, une seule fois. -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
